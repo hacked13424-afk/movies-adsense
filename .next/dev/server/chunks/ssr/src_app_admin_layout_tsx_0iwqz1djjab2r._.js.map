@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/J%20I%20M%20M%20Y/Downloads/Website%20Business/Movies%20Web%20Adsense/netflix-inspired-media-discovery-app/src/app/admin/layout.tsx"],"sourcesContent":["import type { Metadata } from \"next\";\nimport type { ReactNode } from \"react\";\n\nexport const metadata: Metadata = {\n  title: \"Admin Panel\",\n  robots: { index: false, follow: false, nocache: true },\n};\n\nexport default function AdminLayout({ children }: { children: ReactNode }) {\n  return children;\n}\n"],"names":["metadata","title","robots","index","follow","nocache","AdminLayout","children"],"mappings":";;;;;;AAGO,MAAMA,WAAqB;IAChCC,OAAO;IACPC,QAAQ;QAAEC,OAAO;QAAOC,QAAQ;QAAOC,SAAS;IAAK;AACvD;AAEe,SAASC,YAAY,EAAEC,QAAQ,EAA2B;IACvE,OAAOA;AACT"}}]
+}

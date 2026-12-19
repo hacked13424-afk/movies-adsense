@@ -1,0 +1,7 @@
+{
+  "dialect": "postgresql",
+  "schema": "./src/db/schema.ts",
+  "dbCredentials": {
+    "url": "postgresql://neondb_owner:npg_7xHByGfMFX8m@ep-soft-dew-botxfb6h-pooler.c-11.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+  }
+}
