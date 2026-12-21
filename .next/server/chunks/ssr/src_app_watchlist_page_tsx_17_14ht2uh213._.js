@@ -1,3 +1,0 @@
-module.exports=[31098,a=>{"use strict";var b=a.i(87924),c=a.i(82945),d=a.i(61665);a.s(["default",0,function(){let a=(0,c.D)(),{list:e}=(0,c.$)();if(!a)return(0,b.jsx)("div",{className:"skeleton h-64"});let f=a.titles.filter(a=>e.includes(a.id));return(0,b.jsxs)("div",{className:"page-pad pt-8 sm:pt-10",children:[(0,b.jsxs)("h1",{className:"mb-5 text-2xl font-black sm:text-3xl",children:["My List ",(0,b.jsxs)("span",{className:"text-base font-medium text-white/45",children:["(",f.length,")"]})]}),(0,b.jsx)(d.F,{titles:f,empty:"Your list is empty. Tap “+ Watchlist” on any title to save it here."})]})}])}];
-
-//# sourceMappingURL=src_app_watchlist_page_tsx_17_14ht2uh213._.js.map

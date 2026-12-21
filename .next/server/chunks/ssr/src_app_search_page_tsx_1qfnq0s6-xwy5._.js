@@ -1,3 +1,0 @@
-module.exports=[92405,a=>{"use strict";var b=a.i(87924),c=a.i(72131),d=a.i(50944),e=a.i(82945),f=a.i(61665);function g(){let a=(0,e.D)(),c=(0,d.useSearchParams)().get("q")??"";return a?(0,b.jsxs)(b.Fragment,{children:[(0,b.jsxs)("h1",{className:"mb-5 text-2xl font-black sm:text-3xl",children:["Search results for “",c,"”"]}),(0,b.jsx)(f.U,{titles:a.titles,opts:a.filters,initialQ:c},c)]}):(0,b.jsx)("div",{className:"skeleton h-64 rounded-2xl"})}a.s(["default",0,function(){return(0,b.jsx)("div",{className:"page-pad pt-8 sm:pt-10",children:(0,b.jsx)(c.Suspense,{fallback:(0,b.jsx)("div",{className:"skeleton h-64 rounded-2xl"}),children:(0,b.jsx)(g,{})})})}])}];
-
-//# sourceMappingURL=src_app_search_page_tsx_1qfnq0s6-xwy5._.js.map

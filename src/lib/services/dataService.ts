@@ -1,9 +1,3 @@
-/**
- * Data service layer.
- * The UI only talks to the `DataService` interface. The default implementation persists
- * the whole database as structured JSON in localStorage. To move to Supabase / Firebase /
- * a REST API later, implement `DataService` (load / save / reset) and export it as `dataService`.
- */
 import { buildSeed, defaultFilters, defaultSettings, DB_VERSION } from "../seed";
 import type { DB } from "../types";
 
@@ -21,7 +15,11 @@ function normalize(raw: Partial<DB>): DB {
   const seed = buildSeed();
   return {
     version: DB_VERSION,
-    settings: { ...defaultSettings, ...(raw.settings ?? {}), social: { ...defaultSettings.social, ...(raw.settings?.social ?? {}) } },
+    settings: {
+      ...defaultSettings,
+      ...(raw.settings ?? {}),
+      social: { ...defaultSettings.social, ...(raw.settings?.social ?? {}) },
+    },
     filters: { ...defaultFilters, ...(raw.filters ?? {}) },
     categories: raw.categories ?? seed.categories,
     titles: raw.titles ?? seed.titles,
@@ -30,15 +28,55 @@ function normalize(raw: Partial<DB>): DB {
   };
 }
 
-class LocalStorageService implements DataService {
+class NeonApiService implements DataService {
   async load(): Promise<DB> {
     try {
-      const txt = localStorage.getItem(KEY);
-      if (txt) return normalize(JSON.parse(txt));
+      const res = await fetch("/api/db", { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = (await res.json()) as Partial<DB>;
+      const normalized = normalize(data);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(normalized));
+      } catch {
+        /* ignore cache error */
+      }
+      return normalized;
     } catch {
-      /* corrupted -> reseed */
+      try {
+        const txt = localStorage.getItem(KEY);
+        if (txt) return normalize(JSON.parse(txt));
+      } catch {
+        /* ignore */
+      }
+      return buildSeed();
     }
-    const seed = buildSeed();
+  }
+
+  async save(db: DB): Promise<void> {
+    const res = await fetch("/api/db", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(db),
+    });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "Save failed");
+      throw new Error(errText || "Failed to save to Neon database.");
+    }
+    try {
+      localStorage.setItem(KEY, JSON.stringify(db));
+    } catch {
+      /* ignore cache error */
+    }
+  }
+
+  async reset(): Promise<DB> {
+    const res = await fetch("/api/db", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "reset" }),
+    });
+    if (!res.ok) throw new Error("Failed to reset Neon database.");
+    const seed = normalize((await res.json()) as Partial<DB>);
     try {
       localStorage.setItem(KEY, JSON.stringify(seed));
     } catch {
@@ -46,17 +84,11 @@ class LocalStorageService implements DataService {
     }
     return seed;
   }
-  async save(db: DB): Promise<void> {
-    localStorage.setItem(KEY, JSON.stringify(db)); // may throw QuotaExceededError -> handled by caller
-  }
-  async reset(): Promise<DB> {
-    const seed = buildSeed();
-    localStorage.setItem(KEY, JSON.stringify(seed));
-    return seed;
-  }
+
   exportJSON(db: DB): string {
     return JSON.stringify({ ...db, exportedAt: new Date().toISOString() }, null, 2);
   }
+
   importJSON(json: string): DB {
     const data = JSON.parse(json);
     if (!data || typeof data !== "object" || !Array.isArray(data.titles) || !Array.isArray(data.categories)) {
@@ -66,5 +98,5 @@ class LocalStorageService implements DataService {
   }
 }
 
-export const dataService: DataService = new LocalStorageService();
+export const dataService: DataService = new NeonApiService();
 export const STORAGE_KEY = KEY;
